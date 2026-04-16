@@ -1,4 +1,21 @@
+'use client';
+
+import { useState } from "react";
+
 export default function Todo() {
+  const [formTodo, setFormTodo] = useState({
+    title : "",
+    description: ""
+  });
+
+  const [errorValidation, setErrorValidation] = useState({
+    title: "",
+  })
+
+  async function submitForm(){
+
+  }
+  
   return (
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
       {/* Section Kiri */}
@@ -78,7 +95,13 @@ export default function Todo() {
                 type="text"
                 id="title"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all placeholder:text-gray-400"
+                onChange={(e) => setFormTodo({...formTodo, title: e.target.value})}
               />
+              {
+                errorValidation.title && (
+                  <small className="text-red-600">{errorValidation.title}</small>
+                )
+              }
             </div>
 
             <div>
@@ -92,6 +115,8 @@ export default function Todo() {
                 id="description"
                 rows="4"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all placeholder:text-gray-400 resize-none"
+                value={formTodo.description}
+                onChange={(e) => setFormTodo({...formTodo, description: e.target.value})}
               ></textarea>
             </div>
 
@@ -103,7 +128,8 @@ export default function Todo() {
                 Batal
               </button>
               <button
-                type="submit"
+                type="button"
+                onClick={submitForm}
                 class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-md shadow-blue-200 transition"
               >
                 Simpan Tugas
