@@ -1,5 +1,6 @@
 'use client';
 
+import { headers } from "next/headers";
 import { useState } from "react";
 
 export default function Todo() {
@@ -13,7 +14,26 @@ export default function Todo() {
   })
 
   async function submitForm(){
+    if (formTodo.title=="") {// jika title kosong ,set error ke state
+      setErrorValidation({title: "Judul Pekerjaan tidak boleh kosong"});
+    }else{
+      setErrorValidation({title: ""})// Jika ada title , kosongkan teks error
+      const req = await ("/api/todos", {
+        method: "POST",
+        headers: {"Content-Type" : "application/json"},
+        body: JSON.stringify(formTodo), // panggil api , kirim data dari state
+      });
+      const res = await req.json();
 
+      if(req.status == 401) {// jika 401, suruh login lagi
+        alert("Silah login kembali !");
+        window.location.href = "/login";
+      }else if(req.status == 200) {
+        alert("Data pekerjaan baru berhasil ditambahkan!");
+      }else { // jika error lainnya
+        alert(res.message);
+      }
+    }
   }
   
   return (
